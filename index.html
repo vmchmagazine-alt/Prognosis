@@ -5,964 +5,572 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#11110f">
-<meta name="description" content="PROGNOSIS — The digital magazine of Vinayaka Mission's Medical College.">
+<meta name="description" content="PROGNOSIS — The monthly digital magazine of Vinayaka Mission's Medical College.">
 <title>PROGNOSIS — Digital Magazine</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --bg: #11110f;
   --surface: #191916;
-  --surface-2: #22221e;
+  --surface2: #22221e;
   --cream: #f1ede3;
   --muted: #a5a297;
   --gold: #c8a96b;
   --gold-light: #e2c993;
-  --line: rgba(241,237,227,.12);
+  --line: rgba(241,237,227,.13);
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--cream);
   font-family: var(--sans);
   overflow-x: hidden;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-}
-
-::selection {
-  background: var(--gold);
-  color: var(--bg);
-}
-
-/* NAVIGATION */
-
-.navbar {
-  height: 76px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(17,17,15,.92);
-  backdrop-filter: blur(18px);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 20px;
-}
-
-.logo-text {
-  font-family: var(--serif);
-  letter-spacing: 3px;
-  font-size: 18px;
-}
-
-.logo-sub {
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  margin-top: 4px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 35px;
-}
-
-.nav-links a {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  color: #c9c5ba;
-  text-transform: uppercase;
-  transition: color .25s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--gold-light);
-}
-
-.nav-issue {
-  border: 1px solid rgba(200,169,107,.5);
-  padding: 11px 17px;
-  color: var(--gold-light) !important;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: var(--cream);
-  font-size: 25px;
-  cursor: pointer;
-}
-
-/* COMMON */
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
 
 .container {
-  width: min(1180px, 88%);
+  width: min(1180px, 90%);
   margin: auto;
 }
 
-.section {
-  padding: 115px 0;
+/* NAVIGATION */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(17,17,15,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  color: var(--muted);
+  transition: .25s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.menu-btn {
+  display: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream);
+  padding: 10px 13px;
 }
 
+/* HERO */
+.hero {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 70px;
+  padding: 80px 0;
+}
 .eyebrow {
   color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 22px;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 25px;
 }
-
-.section-title {
+.hero h1 {
   font-family: var(--serif);
+  font-size: clamp(54px, 8vw, 110px);
   font-weight: 400;
-  font-size: clamp(38px, 5vw, 65px);
-  line-height: 1.08;
-  margin-bottom: 22px;
+  line-height: .94;
+  letter-spacing: -3px;
+  margin: 0;
 }
-
-.section-description {
+.hero h1 span { color: var(--gold); }
+.hero-subtitle {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
-  max-width: 600px;
+  max-width: 480px;
+  margin: 30px 0;
 }
-
-.gold-line {
-  width: 50px;
-  height: 1px;
-  background: var(--gold);
-  margin: 28px 0;
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
 }
-
 .btn {
+  padding: 14px 21px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #151410;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 15px 23px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: #171510;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  transition: all .3s;
+  transition: .25s;
 }
-
 .btn:hover {
-  background: transparent;
-  color: var(--gold-light);
+  background: var(--gold-light);
+  transform: translateY(-2px);
 }
-
 .btn-outline {
   background: transparent;
   color: var(--cream);
   border-color: var(--line);
 }
-
 .btn-outline:hover {
   border-color: var(--gold);
   color: var(--gold);
-}
-
-.fade-up {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 88vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding: 90px 0;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 750px;
-  height: 750px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(180,145,83,.10), transparent 68%);
-  right: -250px;
-  top: -160px;
-  pointer-events: none;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.hero-label {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.hero-label::before {
-  content: "";
-  height: 1px;
-  width: 35px;
-  background: var(--gold);
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(62px, 9vw, 120px);
-  line-height: .95;
-  letter-spacing: -3px;
-  margin: 35px 0 25px;
-}
-
-.hero h1 span {
-  display: block;
-  font-style: italic;
-  color: var(--gold-light);
-}
-
-.hero-subtitle {
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--muted);
-  max-width: 460px;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 38px;
-}
-
-.hero-meta {
-  margin-top: 65px;
-  display: flex;
-  gap: 35px;
-}
-
-.meta-item {
-  border-left: 1px solid var(--gold);
-  padding-left: 14px;
-}
-
-.meta-item strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 21px;
-  font-weight: 400;
-}
-
-.meta-item span {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin-top: 6px;
+  background: transparent;
 }
 
 .hero-cover-wrap {
   display: flex;
   justify-content: center;
-  perspective: 1000px;
+  position: relative;
 }
-
-.cover-art {
+.cover {
   width: min(390px, 100%);
   aspect-ratio: 3 / 4;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.8)),
+    radial-gradient(circle at 55% 35%,#d7b88c 0%,#8d765a 22%,#45463a 45%,#171814 75%);
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 44%, rgba(210,175,114,.35), transparent 45%),
-    linear-gradient(145deg, #b9a17a, #e1cfac 40%, #8b7552);
-  padding: 24px;
-  color: #4c3929;
-  box-shadow: 0 35px 90px rgba(0,0,0,.45);
-  transform: rotate(2deg);
-  transition: transform .5s;
-}
-
-.cover-art:hover {
-  transform: rotate(0) translateY(-8px);
-}
-
-.cover-inner {
-  border: 1px solid rgba(77,56,35,.35);
-  height: 100%;
-  padding: 22px 15px;
-  text-align: center;
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 35px 80px rgba(0,0,0,.5);
+  padding: 26px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
+  justify-content: space-between;
 }
-
-.cover-small {
-  font-size: 8px;
-  letter-spacing: 2px;
-  line-height: 1.6;
-  text-transform: uppercase;
+.cover::before {
+  content: "";
+  position: absolute;
+  width: 180%;
+  height: 180%;
+  left: -40%;
+  top: -30%;
+  background:
+    repeating-linear-gradient(110deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(255,255,255,.04) 36px,
+      transparent 38px);
+  transform: rotate(-12deg);
 }
-
-.cover-title {
-  font-family: var(--serif);
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 600;
-  letter-spacing: -2px;
-  margin-top: 24px;
-}
-
-.cover-theme {
-  font-family: var(--serif);
-  font-size: 19px;
-  font-style: italic;
-  margin-top: 7px;
-}
-
-.cover-illustration {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 100px;
-  filter: sepia(.3);
-}
-
-.cover-bottom {
-  font-size: 10px;
-  letter-spacing: 2px;
-  line-height: 1.8;
-}
-
-/* CURRENT ISSUE */
-
-.current-section {
-  background: #181815;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.issue-header {
+.cover-top, .cover-bottom, .cover-title { position: relative; z-index: 2; }
+.cover-top {
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  gap: 30px;
-  margin-bottom: 50px;
-}
-
-.issue-tag {
-  display: inline-block;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  padding: 9px 13px;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
-
-.reader-box {
-  background: #0c0c0b;
-  border: 1px solid var(--line);
-  min-height: 600px;
-  position: relative;
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1;
+  text-align: center;
+  font-weight: 400;
+}
+.cover-title small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+.cover-bottom {
+  font-family: var(--serif);
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.3;
+}
+.cover-bottom span {
+  display: block;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 15px;
 }
 
-.reader-top {
-  height: 60px;
+/* SECTIONS */
+section.content-section {
+  padding: 110px 0;
+  border-top: 1px solid var(--line);
+}
+.section-heading {
+  margin-bottom: 55px;
+}
+.section-number {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 400;
+  margin: 14px 0;
+}
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 600px;
+  font-size: 14px;
+}
+
+/* CURRENT ISSUE */
+.issue-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 65px;
+  align-items: center;
+}
+.issue-art {
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg,#222c23,#b9a077);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  border-bottom: 1px solid var(--line);
+  justify-content: center;
+  padding: 30px;
 }
-
-.reader-top span {
-  font-size: 10px;
-  letter-spacing: 2px;
+.issue-art .cover {
+  width: 100%;
+  max-width: 350px;
+}
+.issue-details h3 {
+  font-family: var(--serif);
+  font-size: 39px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+.issue-meta {
   color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.issue-details p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+.issue-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
 }
 
+/* READER */
+.reader-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 3px;
+}
+.reader-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.reader-title h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  font-size: 25px;
+}
+.reader-frame {
+  width: 100%;
+  min-height: 75vh;
+  background: #242421;
+  border: 1px solid var(--line);
+}
+.reader-frame iframe {
+  width: 100%;
+  height: 75vh;
+  border: 0;
+  background: #fff;
+}
 .reader-placeholder {
-  min-height: 540px;
+  min-height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 40px;
-}
-
-.reader-placeholder-inner {
-  max-width: 440px;
-}
-
-.reader-icon {
-  font-family: var(--serif);
-  font-size: 65px;
-  color: var(--gold);
-  margin-bottom: 20px;
-}
-
-.reader-placeholder h3 {
-  font-family: var(--serif);
-  font-size: 32px;
-  font-weight: 400;
-  margin-bottom: 15px;
-}
-
-.reader-placeholder p {
-  font-size: 12px;
-  line-height: 1.8;
+  padding: 30px;
   color: var(--muted);
-}
-
-.reader-actions {
-  margin-top: 25px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.reader-frame {
-  width: 100%;
-  height: 720px;
-  border: 0;
-  display: none;
-  background: #fff;
-}
-
-.reader-frame.active {
-  display: block;
+  line-height: 1.8;
 }
 
 /* SUBMISSIONS */
-
-.submissions {
+.submission-banner {
+  padding: 55px;
+  background: linear-gradient(135deg,#25241e,#171713);
+  border: 1px solid var(--line);
   position: relative;
+  overflow: hidden;
 }
-
-.submission-grid {
+.submission-banner::after {
+  content: "✦";
+  color: rgba(200,169,107,.12);
+  font-size: 230px;
+  position: absolute;
+  right: 30px;
+  top: -60px;
+}
+.submission-banner > * { position: relative; z-index: 1; }
+.submission-banner h3 {
+  font-family: var(--serif);
+  font-size: clamp(30px,4vw,50px);
+  font-weight: 400;
+  margin: 0 0 18px;
+}
+.submission-banner p {
+  max-width: 760px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+.quote {
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  margin: 30px 0;
+  line-height: 1.5;
+}
+.categories {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 55px;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin: 35px 0;
 }
-
-.submission-card {
+.category {
+  padding: 20px;
   border: 1px solid var(--line);
   background: var(--surface);
-  padding: 30px;
-  min-height: 220px;
-  transition: transform .3s, border-color .3s, background .3s;
+  min-height: 100px;
+  transition: .25s;
 }
-
-.submission-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(200,169,107,.55);
-  background: #20201c;
+.category:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
 }
-
-.submission-icon {
-  font-size: 27px;
-  margin-bottom: 22px;
+.category span {
+  color: var(--gold);
+  display: block;
+  font-size: 20px;
+  margin-bottom: 13px;
 }
-
-.submission-card h3 {
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 400;
-  margin-bottom: 12px;
+.category h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
 }
-
-.submission-card p {
-  color: var(--muted);
+.guidelines {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.guidelines h4 {
+  color: var(--gold);
   font-size: 11px;
-  line-height: 1.8;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
-
-.submission-cta {
-  margin-top: 40px;
-  padding: 35px;
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  background: linear-gradient(110deg, #24231e, #171715);
-}
-
-.submission-cta h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 27px;
-  margin-bottom: 9px;
-}
-
-.submission-cta p {
-  font-size: 11px;
+.guidelines ul {
   color: var(--muted);
-  line-height: 1.8;
+  padding-left: 18px;
+  line-height: 2;
+  font-size: 13px;
 }
 
 /* ARCHIVES */
-
-.archive-section {
-  background: #181815;
-}
-
-.archive-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  margin-bottom: 50px;
-}
-
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 22px;
 }
-
 .archive-card {
-  background: var(--bg);
   border: 1px solid var(--line);
-  overflow: hidden;
-  transition: transform .3s, border-color .3s;
+  background: var(--surface);
+  transition: .25s;
 }
-
 .archive-card:hover {
   transform: translateY(-5px);
   border-color: rgba(200,169,107,.5);
 }
-
 .archive-cover {
-  aspect-ratio: 4 / 5;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(200,169,107,.3), transparent 40%),
-    linear-gradient(145deg, #454035, #171715);
+  aspect-ratio: 3/4;
+  background: linear-gradient(140deg,#514c3c,#1c1c18);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 25px;
-  position: relative;
-}
-
-.archive-cover-content {
-  text-align: center;
-  border: 1px solid rgba(200,169,107,.35);
-  width: 100%;
-  height: 100%;
   padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
-
-.archive-cover-content small {
-  font-size: 8px;
+.archive-cover .cover {
+  width: 100%;
+  box-shadow: none;
+}
+.archive-info { padding: 22px; }
+.archive-info small {
   color: var(--gold);
-  letter-spacing: 2px;
-}
-
-.archive-cover-content strong {
-  font-family: var(--serif);
-  font-size: 38px;
-  font-weight: 400;
-  margin: 15px 0;
-}
-
-.archive-cover-content em {
-  font-family: var(--serif);
-  font-size: 17px;
-  color: var(--gold-light);
-}
-
-.archive-info {
-  padding: 24px;
-}
-
-.archive-date {
-  font-size: 9px;
-  color: var(--gold);
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
+  font-size: 10px;
 }
-
 .archive-info h3 {
   font-family: var(--serif);
   font-size: 24px;
   font-weight: 400;
-  margin: 12px 0;
+  margin: 10px 0;
 }
-
 .archive-info p {
-  font-size: 11px;
   color: var(--muted);
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.7;
 }
-
-.archive-links {
-  margin-top: 22px;
-  display: flex;
-  gap: 20px;
-}
-
-.archive-links a {
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.archive-link {
+  display: inline-block;
   color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 12px;
 }
 
 /* ABOUT */
-
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  gap: 60px;
 }
-
-.about-visual {
-  min-height: 420px;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(200,169,107,.18), transparent 50%),
-    var(--surface);
+.about-copy {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.6;
+}
+.about-copy span { color: var(--gold); }
+.about-detail {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+.social-box {
+  margin-top: 30px;
+  padding: 24px;
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 35px;
-}
-
-.about-emblem {
-  text-align: center;
-}
-
-.about-emblem .big {
-  font-family: var(--serif);
-  font-size: 100px;
-  color: var(--gold);
-}
-
-.about-emblem p {
-  font-size: 10px;
-  letter-spacing: 5px;
-  color: var(--muted);
-}
-
-.about-copy p {
-  font-size: 13px;
-  line-height: 2;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-
-.about-details {
-  margin-top: 35px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  justify-content: space-between;
   gap: 20px;
 }
-
-.about-detail {
-  border-top: 1px solid var(--line);
-  padding-top: 17px;
-}
-
-.about-detail strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.about-detail span {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: var(--muted);
-  text-transform: uppercase;
-  display: block;
-  margin-top: 7px;
-}
+.social-box h4 { margin: 0 0 6px; }
+.social-box p { margin: 0; color: var(--muted); font-size: 12px; }
 
 /* FOOTER */
-
-.footer {
+footer {
+  padding: 45px 0;
   border-top: 1px solid var(--line);
-  padding: 45px 6%;
-  background: #0c0c0b;
 }
-
-.footer-top {
+.footer-inner {
   display: flex;
   justify-content: space-between;
-  gap: 30px;
   align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
 }
-
-.footer-brand {
+.footer-logo {
   font-family: var(--serif);
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   font-size: 22px;
 }
-
-.footer-brand small {
-  display: block;
+.footer-logo span { color: var(--gold); }
+.footer-text {
   color: var(--muted);
-  font-family: var(--sans);
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.8;
 }
-
 .footer-links {
   display: flex;
-  gap: 25px;
-}
-
-.footer-links a {
-  font-size: 9px;
+  gap: 20px;
+  font-size: 11px;
   color: var(--muted);
-  letter-spacing: 1px;
-  text-transform: uppercase;
 }
 
-.footer-bottom {
-  border-top: 1px solid var(--line);
-  margin-top: 35px;
-  padding-top: 22px;
-  display: flex;
-  justify-content: space-between;
-  color: #77766f;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-  }
-
-  .submission-grid,
-  .archive-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about-grid {
-    gap: 40px;
-  }
-
-  .section {
-    padding: 85px 0;
-  }
-}
-
-@media (max-width: 650px) {
-  .navbar {
-    height: 65px;
-    padding: 0 5%;
-  }
-
-  .logo-text {
-    font-size: 15px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
+/* MOBILE */
+@media(max-width:800px) {
+  .nav-inner { height: 65px; }
+  .menu-btn { display: block; }
   .nav-links {
+    display: none;
     position: absolute;
     top: 65px;
     left: 0;
     right: 0;
     background: #151512;
+    padding: 25px;
     border-bottom: 1px solid var(--line);
-    padding: 20px 5%;
-    display: none;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+    align-items: flex-start;
+    gap: 22px;
   }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    padding: 17px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav-issue {
-    border: none;
-    padding: 17px 0;
-  }
-
-  .container {
-    width: 90%;
-  }
-
+  .nav-links.open { display: flex; }
   .hero {
     min-height: auto;
-    padding: 75px 0;
-  }
-
-  .hero-grid {
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 50px;
+    padding: 65px 0;
   }
-
-  .hero h1 {
-    font-size: 69px;
-  }
-
-  .hero-cover-wrap {
-    justify-content: center;
-  }
-
-  .cover-art {
-    width: min(310px, 85%);
-  }
-
-  .hero-meta {
-    margin-top: 45px;
-    gap: 25px;
-  }
-
-  .section {
-    padding: 75px 0;
-  }
-
-  .section-title {
-    font-size: 43px;
-  }
-
-  .issue-header,
-  .archive-top {
-    flex-direction: column;
-    align-items: start;
-  }
-
-  .reader-box {
-    min-height: 450px;
-  }
-
-  .reader-placeholder {
-    min-height: 400px;
-  }
-
-  .reader-frame {
-    height: 600px;
-  }
-
-  .submission-grid,
-  .archive-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .submission-card {
-    min-height: 190px;
-  }
-
-  .submission-cta {
-    flex-direction: column;
-    align-items: start;
-    padding: 25px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-visual {
-    min-height: 300px;
-  }
-
-  .about-emblem .big {
-    font-size: 75px;
-  }
-
-  .footer-top,
-  .footer-bottom {
-    flex-direction: column;
-    align-items: start;
-    gap: 25px;
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
-  }
+  .hero-cover-wrap { order: -1; }
+  .cover { width: min(320px,85%); }
+  .hero h1 { letter-spacing: -2px; }
+  section.content-section { padding: 75px 0; }
+  .issue-layout, .about-grid { grid-template-columns: 1fr; gap: 35px; }
+  .issue-art { max-width: 430px; margin: auto; width: 100%; }
+  .categories { grid-template-columns: repeat(2,1fr); }
+  .guidelines { grid-template-columns: 1fr; gap: 10px; }
+  .archive-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+  .submission-banner { padding: 28px; }
+  .reader-frame iframe { height: 65vh; }
+}
+@media(max-width:480px) {
+  .archive-grid { grid-template-columns: 1fr; }
+  .categories { grid-template-columns: 1fr 1fr; }
+  .hero-buttons .btn { width: 100%; }
+  .social-box { flex-direction: column; align-items: flex-start; }
 }
 </style>
 </head>
@@ -970,86 +578,58 @@ button {
 <body>
 
 <!-- NAVIGATION -->
-<nav class="navbar">
-  <a href="#home" class="logo">
-    <div class="logo-mark">P</div>
-    <div>
-      <div class="logo-text">PROGNOSIS</div>
-      <div class="logo-sub">DIGITAL MAGAZINE</div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">PROG<span>NOSIS</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#current">CURRENT ISSUE</a>
+      <a href="#submissions">SUBMISSIONS</a>
+      <a href="#archives">ARCHIVES</a>
+      <a href="#about">ABOUT</a>
     </div>
-  </a>
-
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-
-  <div class="nav-links" id="navLinks">
-    <a href="#home" class="active">Home</a>
-    <a href="#submissions">Submissions</a>
-    <a href="#archives">Archives</a>
-    <a href="#about">About</a>
-    <a href="#current-issue" class="nav-issue">Current Issue ↗</a>
   </div>
 </nav>
 
 <!-- HOME -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
+<section id="home">
+  <div class="container hero">
 
-    <div class="hero-content fade-up">
-      <div class="hero-label">The student medical magazine</div>
+    <div class="hero-content">
+      <div class="eyebrow">The monthly digital magazine · VMCH</div>
 
-      <h1>PROGNO<span>SIS</span></h1>
+      <h1>PROG<br><span>NOSIS</span></h1>
 
       <p class="hero-subtitle">
-        Beyond the expected outcome. A platform for stories,
-        science, creativity and the human experience of medicine.
+        Stories, science, art and the extraordinary hidden within
+        the ordinary. A digital space created by the students of
+        Vinayaka Mission's Medical College.
       </p>
 
       <div class="hero-buttons">
-        <a href="#current-issue" class="btn">
-          Explore current issue ↗
-        </a>
-
-        <a href="#archives" class="btn btn-outline">
-          Explore archives
-        </a>
-      </div>
-
-      <div class="hero-meta">
-        <div class="meta-item">
-          <strong id="currentMonth">NOV 2026</strong>
-          <span>Latest edition</span>
-        </div>
-
-        <div class="meta-item">
-          <strong>01</strong>
-          <span>Digital publication</span>
-        </div>
-
-        <div class="meta-item">
-          <strong>VMCH</strong>
-          <span>Medical community</span>
-        </div>
+        <a href="#current" class="btn">Explore the issue ↗</a>
+        <a href="#submissions" class="btn btn-outline">Submit your work</a>
       </div>
     </div>
 
-    <!-- CURRENT COVER -->
-    <div class="hero-cover-wrap fade-up">
-      <div class="cover-art">
-        <div class="cover-inner">
-          <div class="cover-small">
-            Vinayaka Mission's Medical College & Hospital
-          </div>
+    <div class="hero-cover-wrap">
+      <div class="cover">
+        <div class="cover-top">
+          <span>PROGNOSIS</span>
+          <span>VOL. 01 · 2026</span>
+        </div>
 
-          <div class="cover-title">PROGNOSIS</div>
+        <div class="cover-title">
+          THE<br>MIRACLE<br>OF LIFE
+          <small>THE ORDINARY · THE EXTRAORDINARY</small>
+        </div>
 
-          <div class="cover-theme">The Miracle of Life</div>
-
-          <div class="cover-illustration">✧</div>
-
-          <div class="cover-bottom">
-            NOVEMBER 2026<br>
-            DIGITAL EDITION
-          </div>
+        <div class="cover-bottom">
+          A Miracle is unique<br>to everybody.
+          <span>NOVEMBER 2026 · DIGITAL EDITION</span>
         </div>
       </div>
     </div>
@@ -1057,56 +637,88 @@ button {
   </div>
 </section>
 
-<!-- CURRENT MAGAZINE -->
-<section class="section current-section" id="current-issue">
+<!-- CURRENT ISSUE -->
+<section class="content-section" id="current">
   <div class="container">
 
-    <div class="issue-header fade-up">
-      <div>
-        <div class="eyebrow">01 / The latest edition</div>
-        <h2 class="section-title">Inside the<br><em>current issue.</em></h2>
-        <p class="section-description">
-          Experience the latest edition of PROGNOSIS.
-          Stories, perspectives, artwork and the voices of our community.
-        </p>
-      </div>
-
-      <div class="issue-tag">November 2026 · Volume 01</div>
+    <div class="section-heading">
+      <div class="section-number">01 / CURRENT ISSUE</div>
+      <h2>The latest edition.</h2>
+      <p>Our latest collection of thoughts, creativity, knowledge and stories.</p>
     </div>
 
-    <div class="reader-box fade-up">
-      <div class="reader-top">
-        <span>PROGNOSIS · NOVEMBER '26</span>
-        <span>THE MIRACLE OF LIFE</span>
-      </div>
+    <div class="issue-layout">
 
-      <iframe
-        class="reader-frame"
-        id="magazineFrame"
-        title="Current magazine"
-        allowfullscreen>
-      </iframe>
-
-      <div class="reader-placeholder" id="readerPlaceholder">
-        <div class="reader-placeholder-inner">
-          <div class="reader-icon">P.</div>
-          <h3>The Miracle of Life</h3>
-          <p>
-            The November edition of PROGNOSIS.
-            The digital magazine will appear here once
-            the issue's flipbook or PDF link is configured.
-          </p>
-
-          <div class="reader-actions">
-            <a href="#" class="btn" id="openMagazine" target="_blank">
-              Open magazine ↗
-            </a>
-
-            <a href="#" class="btn btn-outline" id="downloadMagazine" target="_blank">
-              Download PDF ↓
-            </a>
+      <div class="issue-art">
+        <div class="cover">
+          <div class="cover-top">
+            <span>PROGNOSIS</span>
+            <span>2026</span>
+          </div>
+          <div class="cover-title">
+            THE<br>MIRACLE<br>OF LIFE
+            <small>BEYOND THE EXPECTED OUTCOME</small>
+          </div>
+          <div class="cover-bottom">
+            A Miracle is unique<br>to everybody.
+            <span>THE MONTHLY DIGITAL MAGAZINE</span>
           </div>
         </div>
+      </div>
+
+      <div class="issue-details">
+        <div class="issue-meta">November 2026 · Volume 01</div>
+        <h3>The Miracle of Life</h3>
+
+        <p>
+          For some, a miracle is getting that extra vada for free.
+          For a few, it is not being picked to answer a question in class.
+          Sometimes, even a beautiful sunset can be the miracle
+          that saves the day.
+        </p>
+
+        <p>
+          This edition celebrates the extraordinary hidden within
+          the ordinary — reminding us that to experience life itself
+          is a blessing.
+        </p>
+
+        <div class="issue-actions">
+          <a href="#reader" class="btn">Read magazine ↓</a>
+          <a href="assets/magazine.pdf" class="btn btn-outline" target="_blank">
+            Download PDF
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAGAZINE READER -->
+<section class="content-section" id="reader">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-number">02 / DIGITAL READER</div>
+      <h2>Turn the pages.</h2>
+      <p>Read the current issue online or open the full PDF.</p>
+    </div>
+
+    <div class="reader-box">
+      <div class="reader-title">
+        <h3>The Miracle of Life</h3>
+        <a class="btn btn-outline" href="assets/magazine.pdf" target="_blank">
+          Open full screen ↗
+        </a>
+      </div>
+
+      <div class="reader-frame">
+        <iframe
+          src="assets/magazine.pdf"
+          title="PROGNOSIS November 2026 Magazine"
+          loading="lazy">
+        </iframe>
       </div>
     </div>
 
@@ -1114,381 +726,271 @@ button {
 </section>
 
 <!-- SUBMISSIONS -->
-<section class="section submissions" id="submissions">
+<section class="content-section" id="submissions">
   <div class="container">
 
-    <div class="fade-up">
-      <div class="eyebrow">02 / Contribute</div>
-      <h2 class="section-title">Every voice has<br>a place here.</h2>
-      <p class="section-description">
-        PROGNOSIS welcomes ideas, perspectives and creativity
-        from our medical community. Your work could become
-        part of our next edition.
+    <div class="section-heading">
+      <div class="section-number">03 / SUBMISSIONS</div>
+      <h2>Your story belongs here.</h2>
+      <p>We invite the VMCH community to share their creativity, experiences and perspectives.</p>
+    </div>
+
+    <div class="submission-banner">
+
+      <div class="eyebrow">Current theme · November 2026</div>
+
+      <h3>THE MIRACLE OF LIFE</h3>
+
+      <div class="quote">
+        “A miracle is unique to everybody.”
+      </div>
+
+      <p>
+        For some, its getting that extra vada for free.<br>
+        For a few, it's not being picked to question in class.<br>
+        Sometimes even a good sunset 🌅 could be the miracle that saves the day.
       </p>
-    </div>
 
-    <div class="submission-grid">
+      <p>
+        But a miracle is always a miracle.
+        Share those miracles and let us celebrate the ordinary,
+        because to experience is a blessing.
+      </p>
 
-      <div class="submission-card fade-up">
-        <div class="submission-icon">✍</div>
-        <h3>Articles & Essays</h3>
-        <p>
-          Medical perspectives, personal experiences,
-          opinion pieces and thoughtful reflections.
-        </p>
+      <p>
+        Submit photographs, poems, short stories and any form of
+        visual or literary art for the eyes of VMCH and the
+        PROGNOSIS team to see!
+      </p>
+
+      <div class="categories">
+        <div class="category">
+          <span>✍</span>
+          <h4>Articles</h4>
+        </div>
+        <div class="category">
+          <span>❋</span>
+          <h4>Poetry</h4>
+        </div>
+        <div class="category">
+          <span>▤</span>
+          <h4>Short Stories</h4>
+        </div>
+        <div class="category">
+          <span>✎</span>
+          <h4>Short Write-ups</h4>
+        </div>
+        <div class="category">
+          <span>◈</span>
+          <h4>Digital Art</h4>
+        </div>
+        <div class="category">
+          <span>✧</span>
+          <h4>Painting & Pencil Art</h4>
+        </div>
+        <div class="category">
+          <span>◎</span>
+          <h4>Photography</h4>
+        </div>
+        <div class="category">
+          <span>+</span>
+          <h4>Other creative work</h4>
+        </div>
       </div>
 
-      <div class="submission-card fade-up">
-        <div class="submission-icon">⌘</div>
-        <h3>Medical Content</h3>
-        <p>
-          Interesting cases, medical explainers,
-          research, health awareness and educational content.
-        </p>
+      <div class="guidelines">
+        <div>
+          <h4>Submission guidelines</h4>
+          <ul>
+            <li>Academic and non-academic submissions are welcome.</li>
+            <li>Non-academic submissions are preferred for this theme.</li>
+            <li>Multiple submissions across categories are allowed.</li>
+            <li>Only the best submissions will be featured.</li>
+            <li>Language: English or Tamil.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Important information</h4>
+          <ul>
+            <li><strong>Theme:</strong> The Miracle of Life</li>
+            <li><strong>Occasion:</strong> World Fertility Day · 2 November 2026</li>
+            <li><strong>Deadline:</strong> 21 November 2026</li>
+            <li><strong>From:</strong> PROGNOSIS Editorial Team</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="submission-card fade-up">
-        <div class="submission-icon">✦</div>
-        <h3>Artwork</h3>
-        <p>
-          Illustrations, sketches, paintings,
-          digital art and visual storytelling.
-        </p>
-      </div>
+      <br>
 
-      <div class="submission-card fade-up">
-        <div class="submission-icon">◎</div>
-        <h3>Photography</h3>
-        <p>
-          Campus, life, travel, portraits,
-          documentary and creative photography.
-        </p>
-      </div>
-
-      <div class="submission-card fade-up">
-        <div class="submission-icon">❝</div>
-        <h3>Poetry & Writing</h3>
-        <p>
-          Poetry, short stories, creative writing,
-          fiction and literary work.
-        </p>
-      </div>
-
-      <div class="submission-card fade-up">
-        <div class="submission-icon">＋</div>
-        <h3>Anything Creative</h3>
-        <p>
-          Have something unique that doesn't fit
-          a category? We would love to see it.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="submission-cta fade-up">
-      <div>
-        <h3>Have something to share?</h3>
-        <p>
-          Submit your work for consideration in an upcoming edition.
-          Please read the guidelines before submitting.
-        </p>
-      </div>
-
-      <a href="#" class="btn" id="submissionButton" target="_blank">
+      <a
+        href="https://forms.gle/VnSDzAJXne5cMtUeA"
+        target="_blank"
+        rel="noopener"
+        class="btn">
         Submit your work ↗
       </a>
-    </div>
 
+    </div>
   </div>
 </section>
 
 <!-- ARCHIVES -->
-<section class="section archive-section" id="archives">
+<section class="content-section" id="archives">
   <div class="container">
 
-    <div class="archive-top fade-up">
-      <div>
-        <div class="eyebrow">03 / The collection</div>
-        <h2 class="section-title">From the<br><em>archives.</em></h2>
-        <p class="section-description">
-          Every edition. Every story. A growing collection
-          of moments and perspectives.
-        </p>
-      </div>
-
-      <span class="issue-tag">Digital library</span>
+    <div class="section-heading">
+      <div class="section-number">04 / ARCHIVES</div>
+      <h2>Past editions.</h2>
+      <p>A growing collection of PROGNOSIS — every edition, every story, preserved.</p>
     </div>
 
-    <div class="archive-grid" id="archiveGrid">
+    <div class="archive-grid">
 
-      <!-- ARCHIVE ITEM -->
-      <article class="archive-card fade-up">
+      <!-- CURRENT ISSUE -->
+      <article class="archive-card">
         <div class="archive-cover">
-          <div class="archive-cover-content">
-            <small>PROGNOSIS · 2026</small>
-            <strong>NOV</strong>
-            <em>The Miracle of Life</em>
+          <div class="cover">
+            <div class="cover-top">
+              <span>PROGNOSIS</span>
+              <span>2026</span>
+            </div>
+            <div class="cover-title">
+              THE<br>MIRACLE<br>OF LIFE
+              <small>NOVEMBER EDITION</small>
+            </div>
+            <div class="cover-bottom">
+              A Miracle is unique<br>to everybody.
+            </div>
           </div>
         </div>
 
         <div class="archive-info">
-          <div class="archive-date">November 2026 · Latest</div>
+          <small>November 2026 · Latest</small>
           <h3>The Miracle of Life</h3>
-          <p>
-            An edition celebrating life, medicine,
-            humanity and the extraordinary.
-          </p>
-
-          <div class="archive-links">
-            <a href="#current-issue">Read edition ↗</a>
-            <a href="#" class="archive-download" data-link="">Download ↓</a>
-          </div>
+          <p>Celebrating the extraordinary in the ordinary.</p>
+          <a class="archive-link" href="#current">READ THIS ISSUE ↗</a>
         </div>
       </article>
 
-      <!-- ADD FUTURE MONTHS BY DUPLICATING THIS CARD -->
+      <!-- FUTURE ARCHIVE PLACEHOLDER -->
+      <article class="archive-card">
+        <div class="archive-cover">
+          <div class="cover">
+            <div class="cover-top">
+              <span>PROGNOSIS</span>
+              <span>2026</span>
+            </div>
+            <div class="cover-title">
+              COMING<br>SOON
+              <small>ARCHIVE EDITION</small>
+            </div>
+            <div class="cover-bottom">
+              Stories worth<br>remembering.
+            </div>
+          </div>
+        </div>
+
+        <div class="archive-info">
+          <small>Previous edition</small>
+          <h3>Coming soon</h3>
+          <p>Our earlier editions will be added to the archive.</p>
+          <span class="archive-link">COMING SOON</span>
+        </div>
+      </article>
 
     </div>
-
   </div>
 </section>
 
 <!-- ABOUT -->
-<section class="section" id="about">
-  <div class="container about-grid">
+<section class="content-section" id="about">
+  <div class="container">
 
-    <div class="about-visual fade-up">
-      <div class="about-emblem">
-        <div class="big">P.</div>
-        <p>BEYOND THE EXPECTED OUTCOME</p>
+    <div class="section-heading">
+      <div class="section-number">05 / ABOUT</div>
+      <h2>More than a magazine.</h2>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-copy">
+        PROGNOSIS is a space where
+        <span>science meets stories,</span>
+        where creativity finds a voice,
+        and where ordinary moments
+        become extraordinary.
+      </div>
+
+      <div class="about-detail">
+        <p>
+          PROGNOSIS is the monthly digital magazine of
+          Vinayaka Mission's Medical College, created to bring
+          together the voices, ideas, talents and creativity of
+          our student community.
+        </p>
+
+        <p>
+          From academic knowledge to art, photography, poetry
+          and personal stories, we believe every individual
+          has something worth sharing.
+        </p>
+
+        <div class="social-box">
+          <div>
+            <h4>Follow PROGNOSIS</h4>
+            <p>Updates, announcements and featured submissions.</p>
+          </div>
+
+          <a
+            href="https://www.instagram.com/prognosis.vmch/"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline">
+            Instagram ↗
+          </a>
+        </div>
+
       </div>
     </div>
 
-    <div class="about-copy fade-up">
-      <div class="eyebrow">04 / Our story</div>
-
-      <h2 class="section-title">
-        More than<br>a magazine.
-      </h2>
-
-      <div class="gold-line"></div>
-
-      <p>
-        PROGNOSIS is a digital magazine created to celebrate
-        the diverse voices within our medical community.
-      </p>
-
-      <p>
-        Beyond textbooks and clinical corridors, we believe
-        there are stories worth telling, ideas worth sharing,
-        perspectives worth exploring and creativity worth celebrating.
-      </p>
-
-      <p>
-        This platform brings together medicine, art, literature,
-        photography and the experiences that shape us.
-      </p>
-
-      <div class="about-details">
-        <div class="about-detail">
-          <strong>PROGNOSIS</strong>
-          <span>Digital magazine</span>
-        </div>
-
-        <div class="about-detail">
-          <strong>VMCH</strong>
-          <span>Medical community</span>
-        </div>
-
-        <div class="about-detail">
-          <strong>Monthly</strong>
-          <span>Digital editions</span>
-        </div>
-
-        <div class="about-detail">
-          <strong>Everyone</strong>
-          <span>Has a story</span>
-        </div>
-      </div>
-
-    </div>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-top">
+<footer>
+  <div class="container footer-inner">
 
-    <div class="footer-brand">
-      PROGNOSIS
-      <small>BEYOND THE EXPECTED OUTCOME</small>
+    <div>
+      <div class="footer-logo">PROG<span>NOSIS</span></div>
+      <div class="footer-text">
+        The monthly digital magazine<br>
+        Vinayaka Mission's Medical College
+      </div>
     </div>
 
     <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#submissions">Submissions</a>
-      <a href="#archives">Archives</a>
-      <a href="#about">About</a>
+      <a href="#home">HOME</a>
+      <a href="#submissions">SUBMIT</a>
+      <a href="#archives">ARCHIVES</a>
+      <a href="https://www.instagram.com/prognosis.vmch/" target="_blank">INSTAGRAM ↗</a>
     </div>
 
-  </div>
-
-  <div class="footer-bottom">
-    <span>© 2026 PROGNOSIS DIGITAL MAGAZINE</span>
-    <span>MADE WITH CREATIVITY & PURPOSE</span>
   </div>
 </footer>
 
 <script>
-/* ============================================
-   PROGNOSIS WEBSITE SETTINGS
-   MONTHLY UPDATES HAPPEN HERE
-============================================ */
-
-/* Current issue details */
-const CURRENT_ISSUE = {
-  month: "November 2026",
-  theme: "The Miracle of Life",
-  volume: "Volume 01",
-
-  // Add your flipbook URL here
-  flipbookURL: "",
-
-  // Add your PDF link here
-  pdfURL: ""
-};
-
-/* Submission form */
-const SUBMISSION_FORM_URL = "";
-
-/* ============================================
-   WEBSITE FUNCTIONALITY
-============================================ */
-
-/* Mobile navigation */
-const menuToggle = document.getElementById("menuToggle");
+const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
+menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("open");
-
-  menuToggle.textContent =
-    navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
   });
-});
-
-/* Smooth active navigation */
-const sections = document.querySelectorAll("section[id]");
-const navigationLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 150;
-
-    if (window.scrollY >= sectionTop) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navigationLinks.forEach(link => {
-    link.classList.remove("active");
-
-    if (link.getAttribute("href") === "#" + current) {
-      link.classList.add("active");
-    }
-  });
-});
-
-/* Scroll reveal animation */
-const revealElements = document.querySelectorAll(".fade-up");
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.12
-});
-
-revealElements.forEach(element => observer.observe(element));
-
-/* Configure magazine */
-document.getElementById("currentMonth").textContent =
-  CURRENT_ISSUE.month.toUpperCase();
-
-document.querySelector(".issue-tag").textContent =
-  CURRENT_ISSUE.month + " · " + CURRENT_ISSUE.volume;
-
-document.querySelector(".cover-theme").textContent =
-  CURRENT_ISSUE.theme;
-
-document.querySelector(".reader-top span:last-child").textContent =
-  CURRENT_ISSUE.theme.toUpperCase();
-
-document.querySelector(".archive-date").textContent =
-  CURRENT_ISSUE.month + " · Latest";
-
-document.querySelector(".archive-info h3").textContent =
-  CURRENT_ISSUE.theme;
-
-document.querySelector(".archive-cover-content strong").textContent =
-  CURRENT_ISSUE.month.substring(0,3).toUpperCase();
-
-document.querySelector(".archive-cover-content em").textContent =
-  CURRENT_ISSUE.theme;
-
-/* Flipbook/PDF setup */
-const frame = document.getElementById("magazineFrame");
-const placeholder = document.getElementById("readerPlaceholder");
-const openMagazine = document.getElementById("openMagazine");
-const downloadMagazine = document.getElementById("downloadMagazine");
-
-if (CURRENT_ISSUE.flipbookURL) {
-  frame.src = CURRENT_ISSUE.flipbookURL;
-  frame.classList.add("active");
-  placeholder.style.display = "none";
-  openMagazine.href = CURRENT_ISSUE.flipbookURL;
-  openMagazine.style.display = "inline-flex";
-}
-
-if (CURRENT_ISSUE.pdfURL) {
-  downloadMagazine.href = CURRENT_ISSUE.pdfURL;
-  downloadMagazine.download = "";
-  downloadMagazine.style.display = "inline-flex";
-} else {
-  downloadMagazine.style.display = "none";
-}
-
-/* Submission link */
-const submissionButton = document.getElementById("submissionButton");
-
-if (SUBMISSION_FORM_URL) {
-  submissionButton.href = SUBMISSION_FORM_URL;
-} else {
-  submissionButton.addEventListener("click", (event) => {
-    event.preventDefault();
-    alert("The submission form link will be added soon.");
-  });
-}
-
-/* Archive links */
-document.querySelectorAll(".archive-download").forEach(link => {
-  if (!link.dataset.link) {
-    link.style.display = "none";
-  } else {
-    link.href = link.dataset.link;
-  }
 });
 </script>
 
