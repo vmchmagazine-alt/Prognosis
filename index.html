@@ -89,6 +89,12 @@ section{padding:56px 0}
 @media(max-width:700px) and (orientation:portrait){.rot{display:block}}
 @media(max-width:700px){#submissions{overflow:clip}.space svg{position:sticky;top:0;height:100vh}}
 @media(max-width:600px){.viewer{padding:10px}#archive::after{width:60px;height:73px;right:6%}#archive::before{background:radial-gradient(circle at calc(94% - 30px) 60px,rgba(255,214,140,.7) 0,rgba(255,176,90,.3) 16%,rgba(255,150,70,.1) 36%,transparent 62%)}}
+.viewer.one #zoom{padding-bottom:6px}
+.viewer.one #book{aspect-ratio:3/4}
+.viewer.one .sh{left:0;width:100%}
+.viewer.one .fc.f{border-radius:4px}
+.viewer.one:fullscreen #zoom,.viewer.one.pfs #zoom{width:calc(var(--z,1)*min(96vw,(100vh - 130px)*.75))}
+.rot{display:none!important}
 .ck{list-style:none;padding:0;margin:0}
 .th{margin:24px 0 0;padding:20px 24px;border:2px solid var(--ac2);border-left-width:8px;border-radius:12px;background:var(--bg)}
 .th .hand{font-size:28px}.th strong{display:block;font-family:var(--serif);font-size:clamp(26px,4vw,36px);line-height:1.05}.th span{display:block;color:var(--mut);font-size:14px;margin-top:6px}
@@ -277,7 +283,8 @@ var G=C.gallery.length?C.gallery:[0,0,0,0,0,0],gh="",rs=[1,.8,1.25,1,.8,1.25];
 G.forEach(function(g,i){gh+='<div class="pol rv"><div class="ph" style="--r:'+rs[i%6]+'">'+(g?'<img src="'+g+'" alt="">':'your photo here')+'</div><span>'+(g?"":"coming soon")+'</span></div>'});
 $("gal").innerHTML=gh;
 /* flipbook */
-var P=[],S=[],cur=0,z=1,book=$("book"),busy=0;
+var P=[],S=[],cur=0,z=1,book=$("book"),busy=0,one=innerWidth<700;
+$("vw").classList.toggle("one",one);
 function demo(){
 var d=function(h,c){return{h:'<div class="dp '+(c||"")+'">'+h+'</div>'}};
 P=[d('<small>Prognosis · Vol. 01</small><div><div class="hand">november 2026</div><h3>The Miracle of Life</h3></div><small>The monthly e-magazine</small>',"cv"),
@@ -290,16 +297,17 @@ d('<small>Next issue</small><div class="hand">see you soon.</div>'),
 d('<div class="hand">Prognosis</div>',"cv")];build()}
 function face(p){return p?(p.img?'<img src="'+p.img+'" alt="">':p.h):""}
 function build(){
-if(P.length%2)P.push({h:""});
-var n=P.length/2,h="";
-for(var k=0;k<n;k++)h+='<div class="sh"><div class="fc f">'+face(P[2*k])+'</div><div class="fc b">'+face(P[2*k+1])+'</div></div>';
+var h="",k;
+if(one){for(k=0;k<P.length;k++)h+='<div class="sh"><div class="fc f">'+face(P[k])+'</div></div>'}
+else{for(k=0;k<Math.ceil(P.length/2);k++)h+='<div class="sh"><div class="fc f">'+face(P[2*k])+'</div><div class="fc b">'+face(P[2*k+1])+'</div></div>'}
 book.innerHTML=h;S=[].slice.call(book.children);cur=0;draw()}
+function lim(){return one?S.length-1:S.length}
 function draw(){
 S.forEach(function(s,k){s.classList.toggle("fl",k<cur);s.style.zIndex=k<cur?k:S.length-k});
-book.style.transform=cur==0?"translateX(-25%)":cur==S.length?"translateX(25%)":"none";
-$("ct").textContent=cur==0?"cover":cur==S.length?"the end":"spread "+cur+" / "+(S.length-1)}
+book.style.transform=one?"none":cur==0?"translateX(-25%)":cur==S.length?"translateX(25%)":"none";
+$("ct").textContent=one?(cur==0?"cover":"page "+(cur+1)+" / "+S.length):(cur==0?"cover":cur==S.length?"the end":"spread "+cur+" / "+(S.length-1))}
 function go(d){
-if(busy)return;var t=cur+d;if(t<0||t>S.length)return;
+if(busy)return;var t=cur+d;if(t<0||t>lim())return;
 var s=S[d>0?cur:cur-1];busy=1;s.classList.add("mv");s.style.zIndex=99;cur=t;draw();s.style.zIndex=99;
 setTimeout(function(){s.classList.remove("mv");busy=0;draw()},1100)}
 $("nx").onclick=function(){go(1)};$("pv").onclick=function(){go(-1)};
@@ -315,7 +323,10 @@ $("fs").onclick=function(){var v=$("vw"),on=function(){v.classList.add("pfs");do
 if(v.classList.contains("pfs")){v.classList.remove("pfs");document.body.style.overflow="";return}
 if(document.fullscreenElement){document.exitFullscreen();return}
 if(v.requestFullscreen){var r=v.requestFullscreen();if(r&&r.catch)r.catch(on)}else on()};
-function setPg(k,u){var sh=S[k>>1];if(sh)sh.children[k&1].innerHTML='<img src="'+u+'" alt="">'}
+function setPg(k,u){P[k]={img:u};var sh=one?S[k]:S[k>>1];if(sh)sh.children[one?0:k&1].innerHTML='<img src="'+u+'" alt="">'}
+addEventListener("resize",function(){var n=innerWidth<700;if(n==one||!P.length)return;
+var c=cur,pi=one?c:(c==0?0:2*c-1);one=n;$("vw").classList.toggle("one",one);build();
+cur=one?Math.min(pi,S.length-1):(pi==0?0:Math.ceil(pi/2));draw()});
 function load(){
 if(!window.pdfjsLib||!C.pdf)return demo();
 book.innerHTML='<div class="hand" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">opening the magazine…</div>';
