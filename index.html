@@ -288,30 +288,6 @@ var C={
 
 document.documentElement.classList.add("js");
 var $=function(i){return document.getElementById(i)};
-
-$("dl").addEventListener("click", async function(e) {
-  e.preventDefault();
-
-  try {
-    const response = await fetch(C.pdf);
-    if (!response.ok) throw new Error("Download failed");
-
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "PROGNOSIS-November-2026.pdf";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch (error) {
-    alert("Unable to download PDF. Please try again.");
-  }
-});
-
 $("mb").onclick=function(){$("ln").classList.toggle("open")};
 [].forEach.call(document.querySelectorAll(".ln a"),function(a){a.onclick=function(){$("ln").classList.remove("open")}});
 if(C.logo){["logo","logo2"].forEach(function(i){var im=$(i);im.onload=function(){im.hidden=false;if(i=="logo2")$("wm").hidden=true};im.onerror=function(){im.hidden=true};im.src=C.logo})}
