@@ -204,7 +204,7 @@ footer{border-top:1px dashed var(--line);padding:34px 0;color:var(--mut);font-si
 <div class="ctl">
 <button id="pv" aria-label="Previous">←</button><span id="ct">cover</span><button id="nx" aria-label="Next">→</button>
 <button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fs" aria-label="Full screen">⛶</button>
-<a id="dl" href="https://github.com/vmchmagazine-alt/Prognosis/releases/download/magazine-v1/Magazine.fin.1._20261214_184507_0000.pdf" target="_blank" rel="noopener">↓ PDF</a>
+<a id="dl" href="#" download="PROGNOSIS-November-2026.pdf">↓ PDF</a>
 <p class="rot">Tip: rotate your phone for a bigger book</p>
 </div>
 </div>
@@ -281,6 +281,30 @@ var C={
 
 document.documentElement.classList.add("js");
 var $=function(i){return document.getElementById(i)};
+
+$("dl").addEventListener("click", async function(e) {
+  e.preventDefault();
+
+  try {
+    const response = await fetch(C.pdf);
+    if (!response.ok) throw new Error("Download failed");
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "PROGNOSIS-November-2026.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (error) {
+    alert("Unable to download PDF. Please try again.");
+  }
+});
+
 $("mb").onclick=function(){$("ln").classList.toggle("open")};
 [].forEach.call(document.querySelectorAll(".ln a"),function(a){a.onclick=function(){$("ln").classList.remove("open")}});
 if(C.logo){["logo","logo2"].forEach(function(i){var im=$(i);im.onload=function(){im.hidden=false;if(i=="logo2")$("wm").hidden=true};im.onerror=function(){im.hidden=true};im.src=C.logo})}
