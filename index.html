@@ -338,7 +338,20 @@ var q=Promise.resolve();
 for(var n=1;n<=d.numPages;n++)(function(n){q=q.then(function(){return d.getPage(n)}).then(function(pg){
 var vp=pg.getViewport({scale:1.4}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
 return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){setPg(n-1,cv.toDataURL("image/jpeg",.85))})}).catch(function(){})})(n)
-}).catch(demo)}
+
+}).catch(function(err){
+  console.error("PDF loading failed:", err);
+  book.innerHTML = "";
+
+  var msg = document.createElement("div");
+  msg.className = "dp";
+  msg.textContent = "PDF loading failed: " +
+    (err && err.message ? err.message : String(err));
+
+  book.appendChild(msg);
+});
+}
+
 load();
 function fitBg(){var m=innerWidth<700;[].forEach.call(document.querySelectorAll(".bgart svg,.space svg"),function(v){var sp=v.parentNode.classList.contains("space");v.setAttribute("preserveAspectRatio",sp?(m?"xMaxYMid slice":"xMidYMid slice"):(m?"xMidYMax meet":"xMidYMax slice"))})}
 fitBg();addEventListener("resize",fitBg);
