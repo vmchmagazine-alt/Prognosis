@@ -204,14 +204,7 @@ footer{border-top:1px dashed var(--line);padding:34px 0;color:var(--mut);font-si
 <div class="ctl">
 <button id="pv" aria-label="Previous">←</button><span id="ct">cover</span><button id="nx" aria-label="Next">→</button>
 <button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fs" aria-label="Full screen">⛶</button>
-<a
-  id="dl"
-  href="https://prognosis-pdf-proxy.vmchmagazine.workers.dev/?download=1"
-  target="_blank"
-  rel="noopener"
->
-  ↓ PDF
-</a>
+<a id="dl" href="https://prognosis-pdf-proxy.vmchmagazine.workers.dev/?download=1" target="_blank" rel="noopener">↓ PDF</a>
 <p class="rot">Tip: rotate your phone for a bigger book</p>
 </div>
 </div>
@@ -271,21 +264,8 @@ footer{border-top:1px dashed var(--line);padding:34px 0;color:var(--mut);font-si
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-/* EDIT HERE: file paths when hosting with your own files */
-var C={
-  logo:"assets/logo.jpg",
-  cover:"assets/cover.jpeg",
-  pdf:"https://prognosis-pdf-proxy.vmchmagazine.workers.dev",
-  gallery:[
-    "assets/gallery/photo1.jpg",
-    "assets/gallery/photo2.jpg",
-    "assets/gallery/photo3.jpg",
-    "assets/gallery/photo4.jpg",
-    "assets/gallery/photo5.jpg",
-    "assets/gallery/photo6.jpg"
-  ]
-};
-
+/* EDIT HERE: file paths. pdf: "assets/magazine-{n}.pdf" loads magazine-1.pdf, magazine-2.pdf ... automatically (use this when the PDF is split into parts). A single file also works: "assets/magazine.pdf". download: optional link for the full-PDF button (e.g. a Google Drive link). */
+var C={logo:"assets/logo.jpg",cover:"assets/cover.jpeg",pdf:"https://prognosis-pdf-proxy.vmchmagazine.workers.dev",download:"https://prognosis-pdf-proxy.vmchmagazine.workers.dev/?download=1",gallery:["assets/gallery/photo1.jpg","assets/gallery/photo2.jpg","assets/gallery/photo3.jpg","assets/gallery/photo4.jpg","assets/gallery/photo5.jpg","assets/gallery/photo6.jpg"]};
 document.documentElement.classList.add("js");
 var $=function(i){return document.getElementById(i)};
 $("mb").onclick=function(){$("ln").classList.toggle("open")};
@@ -303,7 +283,7 @@ var G=C.gallery.length?C.gallery:[0,0,0,0,0,0],gh="",rs=[1,.8,1.25,1,.8,1.25];
 G.forEach(function(g,i){gh+='<div class="pol rv"><div class="ph" style="--r:'+rs[i%6]+'">'+(g?'<img src="'+g+'" alt="">':'your photo here')+'</div><span>'+(g?"":"coming soon")+'</span></div>'});
 $("gal").innerHTML=gh;
 /* flipbook */
-var P=[],S=[],cur=0,z=1,book=$("book"),busy=0,one=innerWidth<700;
+var P=[],S=[],cur=0,z=1,book=$("book"),busy=0,one=innerWidth<700,docs=[],idx=[],rq={},qq=Promise.resolve();
 $("vw").classList.toggle("one",one);
 function demo(){
 var d=function(h,c){return{h:'<div class="dp '+(c||"")+'">'+h+'</div>'}};
@@ -325,7 +305,8 @@ function lim(){return one?S.length-1:S.length}
 function draw(){
 S.forEach(function(s,k){s.classList.toggle("fl",k<cur);s.style.zIndex=k<cur?k:S.length-k});
 book.style.transform=one?"none":cur==0?"translateX(-25%)":cur==S.length?"translateX(25%)":"none";
-$("ct").textContent=one?(cur==0?"cover":"page "+(cur+1)+" / "+S.length):(cur==0?"cover":cur==S.length?"the end":"spread "+cur+" / "+(S.length-1))}
+$("ct").textContent=one?(cur==0?"cover":"page "+(cur+1)+" / "+S.length):(cur==0?"cover":cur==S.length?"the end":"spread "+cur+" / "+(S.length-1));
+if(idx.length)need()}
 function go(d){
 if(busy)return;var t=cur+d;if(t<0||t>lim())return;
 var s=S[d>0?cur:cur-1];busy=1;s.classList.add("mv");s.style.zIndex=99;cur=t;draw();s.style.zIndex=99;
@@ -347,31 +328,31 @@ function setPg(k,u){P[k]={img:u};var sh=one?S[k]:S[k>>1];if(sh)sh.children[one?0
 addEventListener("resize",function(){var n=innerWidth<700;if(n==one||!P.length)return;
 var c=cur,pi=one?c:(c==0?0:2*c-1);one=n;$("vw").classList.toggle("one",one);build();
 cur=one?Math.min(pi,S.length-1):(pi==0?0:Math.ceil(pi/2));draw()});
+function gd(u){return pdfjsLib.getDocument({url:u,disableAutoFetch:true,rangeChunkSize:1048576}).promise}
+function openDocs(){var p=C.pdf;
+if(typeof p=="string"&&p.indexOf("{n}")>-1){var ds=[],n=1;return(function nx(){return gd(p.replace("{n}",n)).then(function(d){ds.push(d);n++;return n<=40?nx():ds},function(){if(!ds.length)throw 0;return ds})})()}
+return Promise.all([].concat(p).map(gd))}
+function rend(k){if(rq[k])return;rq[k]=1;
+qq=qq.then(function(){var m=idx[k];return docs[m[0]].getPage(m[1])}).then(function(pg){
+var vp=pg.getViewport({scale:1.4}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){setPg(k,cv.toDataURL("image/jpeg",.85))})}).catch(function(){rq[k]=0})}
+function need(){var c=one?cur:(cur?2*cur-1:0),k;for(k=Math.max(0,c-2);k<=Math.min(idx.length-1,c+(one?5:7));k++)rend(k)}
+function fail(err){
+var u=[].concat(C.pdf)[0].replace("{n}",1),msg=err&&err.message?err.message:String(err);
+book.style.transform="none";
+book.innerHTML='<div class="dp" style="position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;gap:10px"><div class="hand">the magazine could not be opened</div><small id="why" style="text-transform:none;letter-spacing:0;font-size:12px;opacity:.7;word-break:break-word">'+msg.replace(/</g,"&lt;")+'</small><button class="btn" id="rt">try again</button></div>';
+$("rt").onclick=function(){load()};
+fetch(u,{headers:{Range:"bytes=0-1"}}).then(function(r){return r.text().then(function(t){$("why").textContent="Server said "+r.status+": "+t.slice(0,160)})}).catch(function(e){$("why").textContent=msg+" ("+e.message+")"})}
 function load(){
+var dlu=C.download||(typeof C.pdf=="string"&&C.pdf.indexOf("{n}")<0?C.pdf:"");
+if(dlu)$("dl").href=dlu;else $("dl").style.display="none";
 if(!window.pdfjsLib||!C.pdf)return demo();
 book.innerHTML='<div class="hand" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">opening the magazine…</div>';
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-pdfjsLib.getDocument(C.pdf).promise.then(function(d){
-P=[];for(var i=0;i<d.numPages;i++)P.push({h:'<div class="dp ld"><span class="hand">opening…</span></div>'});
-build();
-var q=Promise.resolve();
-for(var n=1;n<=d.numPages;n++)(function(n){q=q.then(function(){return d.getPage(n)}).then(function(pg){
-var vp=pg.getViewport({scale:1.4}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
-return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){setPg(n-1,cv.toDataURL("image/jpeg",.85))})}).catch(function(){})})(n)
-
-}).catch(function(err){
-  console.error("PDF loading failed:", err);
-  book.innerHTML = "";
-
-  var msg = document.createElement("div");
-  msg.className = "dp";
-  msg.textContent = "PDF loading failed: " +
-    (err && err.message ? err.message : String(err));
-
-  book.appendChild(msg);
-});
-}
-
+openDocs().then(function(ds){docs=ds;idx=[];
+ds.forEach(function(d,i){for(var n=1;n<=d.numPages;n++)idx.push([i,n])});
+P=idx.map(function(){return{h:'<div class="dp ld"><span class="hand">opening…</span></div>'}});
+build()}).catch(fail)}
 load();
 function fitBg(){var m=innerWidth<700;[].forEach.call(document.querySelectorAll(".bgart svg,.space svg"),function(v){var sp=v.parentNode.classList.contains("space");v.setAttribute("preserveAspectRatio",sp?(m?"xMaxYMid slice":"xMidYMid slice"):(m?"xMidYMax meet":"xMidYMax slice"))})}
 fitBg();addEventListener("resize",fitBg);
